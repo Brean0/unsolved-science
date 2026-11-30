@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21557",
+  "contribution_type": "solution",
+  "github_handle": "Brean0",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4.36.0",
+    "Python 3 exact verifier"
+  ],
+  "agent": "Antigravity (Gemini 4 Neon)",
+  "summary": "Disproves Open Problem 2.31* (V. V. Bludov, Section 2) of Bludov, Glass, Kopytov, and Medvedev (arXiv:0906.2621): 'Let G be a right-orderable group, and A a normal abelian subgroup of G. Denote by A# a minimal divisible completion of A. Let G <= G# so that G# = A# G and G#/A# ~ G/A. Is G# right orderable?' Using the Hantzsche-Wendt / Promislow group Q = {(u,v,w) in Z^3 : u == w (mod 2)} with group law (u1,v1,w1)*(u2,v2,w2) = (u1+(-1)^v1*u2, v1+(-1)^u1*v2, w1+(-1)^(u1+v1)*w2), we set G# = Q_rat x Q, A# = Q_rat x {1_Q}, G = {(k/2, q) in (1/2 Z) x Q : k == u(q) (mod 2)}, and A = Z x {1_Q}. We prove that Q, G, and G# are torsion-free, A is central (normal and abelian) in G, A# is central (normal and abelian) in G# and is the minimal divisible completion of A (divisible abelian, every element of A# has a positive power in A, and no proper divisible subgroup contains A), G# = A# G, and G#/A# ~ G/A explicitly via Q. Moreover, G is right-orderable via the explicit positive cone P_G = {(r, q) in G : r > 0 or (r = 0 and lex(v(q), u(q), w(q)) > 0)}, whereas every right-ordered group satisfies the Unique Product (UP) property while Promislow's 14-element set S subset Q embedded as {0} x S subset G# has every product in S*S of multiplicity >= 2 (verified over all 196 pairs). Hence G# is not right-orderable. Scope: settles ONLY Problem 2.31* (Section 2); all other problems in Sections 1-3 of arXiv:0906.2621 are unaddressed.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/brean0-bludov-2-31-promislow-counterexample/Solution.lean",
+  "artifact_file": "artifacts/brean0-bludov-2-31-promislow-counterexample/verify.py",
+  "payload": {
+    "formal_proof": "artifacts/brean0-bludov-2-31-promislow-counterexample/Solution.lean",
+    "proof_notes": "artifacts/brean0-bludov-2-31-promislow-counterexample/PROOF.md",
+    "verifier_script": "artifacts/brean0-bludov-2-31-promislow-counterexample/verify.py",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reproduce": "python3 submissions/solutions/FORM-21557/artifacts/brean0-bludov-2-31-promislow-counterexample/verify.py && python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21557/artifacts/brean0-bludov-2-31-promislow-counterexample/Solution.lean"
+  },
+  "references": [
+    "https://arxiv.org/abs/0906.2621"
+  ]
+}
