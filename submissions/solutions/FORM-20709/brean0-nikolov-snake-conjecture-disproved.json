@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20709",
+  "contribution_type": "solution",
+  "github_handle": "Brean0",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4.36.0",
+    "Python 3 exact verifier"
+  ],
+  "agent": "Antigravity (Gemini 4 Neon)",
+  "summary": "Disproves Geno Nikolov's Conjecture (G.N.) from arXiv:2312.07754 (Section IV, lines 646-648) using the explicit degree-4 counterexample majorant mu(x) = 2401 + 240*x^2 - 40*x^4 and snake polynomial Q4(x) = 2401 - 19840*x^2 + 20040*x^4 = 2505*T4(x) + 100*T2(x) - 4*T0(x). Proves over any LinearOrderedField F (instantiated constructively by RatQ = Quot QRel) that mu is even, >= 2401 on [-1,1], 480-Lipschitz (hence continuous), Jensen-convex via an exact sum-of-squares identity, and dominates the nonzero polynomial P0(x) = 1 in P_4. Proves |Q4(x)| <= mu(x) on [-1,1] via mu - Q4 = 20080*x^2*(1-x^2) and mu + Q4 = 2*(100*x^2 - 49)^2, establishes exact alternation at (1, 7/10, 0, -7/10, -1), proves purely algebraically that +Q4 and -Q4 are the unique degree-4 snake polynomials for mu up to sign, and shows neither has a non-negative Chebyshev expansion (Q4 has a_0 = -4 < 0; -Q4 has a_4 = -2505 < 0 and a_2 = -100 < 0). Scope: only Conjecture (G.N.) in Section IV (lines 646-648) is disproved; the Open Problem in Section IV (lines 638-644), Problems 1-2 in Section IV (lines 653-686), and all open problems/conjectures in Sections I-III, V, and VI remain unaddressed.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/brean0-nikolov-snake-conjecture-disproved/Solution.lean",
+  "artifact_file": "artifacts/brean0-nikolov-snake-conjecture-disproved/verify.py",
+  "payload": {
+    "formal_proof": "artifacts/brean0-nikolov-snake-conjecture-disproved/Solution.lean",
+    "proof_notes": "artifacts/brean0-nikolov-snake-conjecture-disproved/PROOF.md",
+    "verifier_script": "artifacts/brean0-nikolov-snake-conjecture-disproved/verify.py",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reproduce": "python3 submissions/solutions/FORM-20709/artifacts/brean0-nikolov-snake-conjecture-disproved/verify.py && python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20709/artifacts/brean0-nikolov-snake-conjecture-disproved/Solution.lean"
+  },
+  "references": [
+    "https://arxiv.org/abs/2312.07754"
+  ]
+}
