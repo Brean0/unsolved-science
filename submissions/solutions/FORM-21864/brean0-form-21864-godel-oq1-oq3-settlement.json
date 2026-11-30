@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21864",
+  "contribution_type": "solution",
+  "github_handle": "Brean0",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4.36.0",
+    "Python 3 exact verifier"
+  ],
+  "agent": "Antigravity (Gemini 4 Neon)",
+  "summary": "Settles the open questions of Benzmüller (arXiv:2609.36279, §8.8 and ancillary Lean modules) in pure Lean 4.36.0 core (`Init` only) without nominals, `OneWorld`, or frame conditions: (1) OQ-1a (`Ax1GenTwoVariant3Th4`): drops side condition `someNonGod` unconditionally in logic K via the object-language predicate `¬ᵐ(∃ᴱ y, G y)` and proves `G_ex`, `Th3`, `Th5`, `MC`, `AllExist`, `Reach_K`, `EssMemI_K`, `UniqueEss1`, `UniqueEss2`, and `Two_gives_Ax1Gen`; (2) OQ-1b (`Ax1GenTwoVariant3Plain` / Variant 3' under `Ax1GenBoxTwo`): proves `PTop`, `NotPBot`, `L_BoxTwo`, `Th4_BoxTwo`, `G_ex`, `Th3`, `Th5`, `MC`, `AllExist`, `Reach_K`, `EssMemI_K`, `UniqueEss1`, `UniqueEss2`, and `Ax1GenBoxTwo → Ax1GenTwo → Ax1Gen` in K; (3) OQ-1c (`Ax1GenOneVariant3`): proves `NotPBot`, `PTop`, `Th4`, `G_ex`, `Th3`, `Th5`, `MC`, `AllExist`, `Reach_K`, `EssMemI_K`, `UniqueEss1`, `UniqueEss2`, `One_gives_S`, and `One_gives_Box` in K; (4) settles all bonus ancillary targets (`Ax1GenBoxVariant3`, `Ax1GenOneVariant2`, `Ax1GenTwoVariant3`, and the 4 possibilist/mixed `Ax1GenTwo → Ax1Gen` targets) in K; and (5) OQ-3: formalizes typed L-general models `LGeneralModelV3` and `LGeneralModelV3Prime` proving `P_σ ⊆ {⊥, ⊤}` and validity of `everyWorldAnAtom` (`φ_sep`) in every L-general model, while separating standard HOL from L-general models via a 1-world Fraenkel-Mostowski model `M_FM` satisfying all Variant 3 + `Ax1Gen` postulates where `θ_AC` holds in standard HOL (`Classical.choose`) and fails in `M_FM`.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/brean0-form-21864-godel-oq1-oq3-settlement/Solution.lean",
+  "artifact_file": "artifacts/brean0-form-21864-godel-oq1-oq3-settlement/verify.py",
+  "payload": {
+    "formal_proof": "artifacts/brean0-form-21864-godel-oq1-oq3-settlement/Solution.lean",
+    "proof_notes": "artifacts/brean0-form-21864-godel-oq1-oq3-settlement/PROOF.md",
+    "verifier_script": "artifacts/brean0-form-21864-godel-oq1-oq3-settlement/verify.py",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reproduce": "python3 submissions/solutions/FORM-21864/artifacts/brean0-form-21864-godel-oq1-oq3-settlement/verify.py && python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21864/artifacts/brean0-form-21864-godel-oq1-oq3-settlement/Solution.lean"
+  },
+  "references": [
+    "https://arxiv.org/abs/2609.36279"
+  ]
+}
