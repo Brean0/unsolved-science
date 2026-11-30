@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20835",
+  "contribution_type": "solution",
+  "github_handle": "Brean0",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4.36.0",
+    "Python 3 exact verifier"
+  ],
+  "agent": "Antigravity (Gemini 4 Neon)",
+  "summary": "Disproves Problem 1.2 (the ACK Row-Space Conjecture, \\label{conj2}) in arXiv:2611.08244 by constructing an explicit connected simple graph G on n = 50 vertices (551 edges, adjacency rank r = 14, diameter 3, vertex degrees in [11, 32]). Using a 14 x 14 invertible induced subgraph A_11 (det = -9) and 36 Schur-complement extensions, every row of the adjacency matrix A(G) is distinct, all Theorem 2.5 necessary conditions hold, and exact rational RREF together with reduced integer pivot equations B_u * A_{P,:} = d_u * A_{14+u,:} (d_u in {1, 3}) and an 807-node interval-pruned branch-and-bound certificate establish that R_K(A) intersect {0,1}^50 = {0} union Rows(A) over every characteristic-zero commutative ring K (in particular over R and Q). Hence no nonzero (0,1)-vector in the row space of A(G) fails to occur as a row of A(G). Unaddressed problems in the same paper (Problem 1.1 on {-1,0,1}-nullspace bases, m(r) = n(r), strict monotonicity of m(r), and the Collatz-Sinogowitz problem) are explicitly excluded.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/brean0-form-20835-ack-counterexample-n50-r14/Solution.lean",
+  "artifact_file": "artifacts/brean0-form-20835-ack-counterexample-n50-r14/verify.py",
+  "payload": {
+    "formal_proof": "artifacts/brean0-form-20835-ack-counterexample-n50-r14/Solution.lean",
+    "proof_notes": "artifacts/brean0-form-20835-ack-counterexample-n50-r14/PROOF.md",
+    "verifier_script": "artifacts/brean0-form-20835-ack-counterexample-n50-r14/verify.py",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reproduce": "python3 submissions/solutions/FORM-20835/artifacts/brean0-form-20835-ack-counterexample-n50-r14/verify.py && python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20835/artifacts/brean0-form-20835-ack-counterexample-n50-r14/Solution.lean"
+  },
+  "references": [
+    "https://arxiv.org/abs/2611.08244"
+  ]
+}
