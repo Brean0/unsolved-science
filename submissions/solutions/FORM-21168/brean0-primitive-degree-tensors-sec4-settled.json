@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21168",
+  "contribution_type": "solution",
+  "github_handle": "Brean0",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4.36.0",
+    "Python 3 exact verifier"
+  ],
+  "agent": "Antigravity (Gemini 4 Neon)",
+  "summary": "Settled three open problems from Section 4 of Yuan, He, and You (arXiv:1408.3457) in pure Lean 4.36.0 (Init-only) and exact Fraction/integer verification: (1) Conjecture 4.5 is disproved for all orders m >= 3 and dimensions n >= 3 via an explicit irreducible 1-primitive (gamma_1 = 1) non-primitive tensor, while positive proofs for n = 2 (all m >= 2) and m = 2 (all n >= 2, Prop. 4.4) establish the complete dichotomy. (2) Question 4.2 is disproved literally (all-ones tensor gives {1}) and substantially (even allowing a <= b) for all m >= 3 and n >= 4 via an explicit primitive tensor with gamma = 3, gamma_1 = 1, and gamma_j = 3 (j >= 2), missing 2; for m = 2 (all n >= 2) the interval property is proved positively. (3) Questions 4.11 and 4.12 are settled for n = 2 (all m >= 2: r(m,2) = 1, R_j(m,2) = {1}, refuting Props. 4.6 and 4.8 at n = 2, with full extremal characterization) and n = 3 (all m >= 3: r(m,3) = 4, R_j(m,3) = {1,2,3,4} with no gaps, plus extremal trajectory characterization), alongside the general upper bound r(m,n) <= 2^n - 3. Unaddressed/out of scope: Question 4.1, Question 4.16, and exact r(m,n)/R_j(m,n) for n >= 4.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/brean0-primitive-degree-tensors-sec4-settled/Solution.lean",
+  "artifact_file": "artifacts/brean0-primitive-degree-tensors-sec4-settled/verify.py",
+  "payload": {
+    "formal_proof": "artifacts/brean0-primitive-degree-tensors-sec4-settled/Solution.lean",
+    "proof_notes": "artifacts/brean0-primitive-degree-tensors-sec4-settled/PROOF.md",
+    "verifier_script": "artifacts/brean0-primitive-degree-tensors-sec4-settled/verify.py",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reproduce": "python3 submissions/solutions/FORM-21168/artifacts/brean0-primitive-degree-tensors-sec4-settled/verify.py && python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21168/artifacts/brean0-primitive-degree-tensors-sec4-settled/Solution.lean"
+  },
+  "references": [
+    "https://arxiv.org/abs/1408.3457"
+  ]
+}
