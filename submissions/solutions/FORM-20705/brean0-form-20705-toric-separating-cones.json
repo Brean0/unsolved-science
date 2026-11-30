@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20705",
+  "contribution_type": "solution",
+  "github_handle": "Brean0",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4.36.0",
+    "Python 3 exact verifier"
+  ],
+  "agent": "Antigravity (Gemini 4 Neon)",
+  "summary": "Settled three open problems and witnesses from arXiv:2411.06468 (Goel-Hess-Kuhlmann, Separating Cones defined by Toric Varieties: Some Properties and Open Problems), both computationally and formally over any LinearOrderedCommRing R (with concrete instantiations Int and RatQ := Quot QRel, pure Lean 4.36.0 Init only): (1) Open Problem 6 / Theorem 2.1 Claim 2 counterexample in P^7: explicit distinct degree-12 exponent vectors beta_0,...,beta_7 define non-degenerate W_2 <= P^7 and subvariety W_0 = {x_2 = x_3} subsetneq W_2 (also non-degenerate), with q_frak(Z) = Z_0 Z_1 + Z_2 Z_3 - 2 Z_4 Z_5 in PSD(W_2) intersect I_2(W_0) (via the three Zariski binomials Z_0^9 Z_1 = Z_6^10, Z_2^5 Z_3 = Z_7^6, Z_0 Z_1 Z_2 Z_3 = Z_4^2 Z_5^2) while q_frak(m_B(1,1,2,1)) = 9 > 0, so -q_frak is not PSD on W_2 and Dieudonne linearity fails. (2) Open Problem 5 witness in (3,6) (P^9): for the projective cone W_1 = V(Z_0^2 Z_6 - Z_1^3) over the cuspidal cubic, q(Z) = Z_0^2 - Z_1^2 - Z_1 Z_6 + Z_6^2 satisfies q|_{W_1} >= 0, q(e_1) = -1 < 0, I_2(W_1) = 0, and q_frak(Z) = 2(Z_1^2 - Z_0 Z_3) + (Z_3^2 - Z_1 Z_6) in I_2(V(P^2)) yields (q + q_frak)(Z) = (Z_0 - Z_3)^2 + (Z_1 - Z_6)^2 >= 0 globally. (3) Example 3.2 (ternary decics): F_9(X_0,X_1,X_2) = 3 X_0^8 X_1^2 + X_1^8 X_2^2 + 3 X_0^6 X_2^4 - 7 X_0^6 X_1^2 X_2^2 lies in C_9 (via 7-term AM-GM on V_9) yet is not a sum of squares of ternary quintics (via three Newton-polytope edge weight bounds), proving C_4 = Sigma_{3,10} subsetneq C_9. Scope: Open Problems 1-4, full characterization in Open Problems 5-6, exact step index i(F_9) and intermediate steps in Example 3.2, and Question B are not addressed.",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/brean0-form-20705-toric-separating-cones/Solution.lean",
+  "artifact_file": "artifacts/brean0-form-20705-toric-separating-cones/verify.py",
+  "payload": {
+    "formal_proof": "artifacts/brean0-form-20705-toric-separating-cones/Solution.lean",
+    "proof_notes": "artifacts/brean0-form-20705-toric-separating-cones/PROOF.md",
+    "verifier_script": "artifacts/brean0-form-20705-toric-separating-cones/verify.py",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reproduce": "python3 submissions/solutions/FORM-20705/artifacts/brean0-form-20705-toric-separating-cones/verify.py && python3 tools/lean_check.py --require-compile submissions/solutions/FORM-20705/artifacts/brean0-form-20705-toric-separating-cones/Solution.lean"
+  },
+  "references": [
+    "https://arxiv.org/abs/2411.06468"
+  ]
+}
