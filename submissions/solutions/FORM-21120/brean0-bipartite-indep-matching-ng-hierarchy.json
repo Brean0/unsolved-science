@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21120",
+  "contribution_type": "solution",
+  "github_handle": "Brean0",
+  "models_or_engines": [
+    "Antigravity (Gemini 4 Neon)",
+    "Lean 4.36.0",
+    "Python 3 exact verifier"
+  ],
+  "agent": "Antigravity (Gemini 4 Neon)",
+  "summary": "Resolves Open Questions OP-4 (Nordhaus-Gaddum inequalities, Sec. 6) and OP-1 (upper bounds and structural hierarchy, Sec. 6) of Fenstermacher, Ganguly, Hedetniemi, and Laskar (arXiv:1805.03334) for bipartite matching beta_b (Def. 4.4) and independent matching beta_i (Def. 4.3). (1) For bipartite matching beta_b, we prove the exact Nordhaus-Gaddum bounds 1 <= beta_b(G) + beta_b(G_bar) <= floor(n/2) + 2 and 0 <= beta_b(G) * beta_b(G_bar) <= floor((floor(n/2) + 2)^2 / 4) for all n >= 4 (plus exact ranges for n = 0, 1, 2, 3), and construct explicit infinite witness families on Fin n (K_n, floor(n/2) * K_2, and bipartiteProdWitness n) proving all four bounds are tight for every n >= 4. (2) For independent matching beta_i, we prove the exact Nordhaus-Gaddum bounds 1 <= beta_i(G) + beta_i(G_bar) <= 2 * floor(n/2) and 0 <= beta_i(G) * beta_i(G_bar) <= floor(n/2)^2 for all n >= 4 (plus n = 0..3), tight for every n >= 4 via K_n and the split graph indepTightWitness n. (3) For OP-1, we prove the universal hierarchy beta_*(G) <= beta_ac(G) <= beta_b(G) <= beta_i(G) <= min(beta_0(G), beta_1(G)) for every finite simple graph (including 2-colorability of finite acyclic induced subgraphs and equivalence of Def. 4.4 with bipartiteness of <M>) and verify strict separations via minimal witnesses P_4 (n=4), C_4 (n=4), paw (n=4; also 3-sun on n=6), K_4 + K_1 (n=5 overall), and connected G_7 (n=7, K_5 with two pendant leaves).",
+  "date": "2026-11-30",
+  "proof_file": "artifacts/brean0-bipartite-indep-matching-ng-hierarchy/Solution.lean",
+  "artifact_file": "artifacts/brean0-bipartite-indep-matching-ng-hierarchy/verify.py",
+  "payload": {
+    "formal_proof": "artifacts/brean0-bipartite-indep-matching-ng-hierarchy/Solution.lean",
+    "proof_notes": "artifacts/brean0-bipartite-indep-matching-ng-hierarchy/PROOF.md",
+    "verifier_script": "artifacts/brean0-bipartite-indep-matching-ng-hierarchy/verify.py",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reproduce": "python3 submissions/solutions/FORM-21120/artifacts/brean0-bipartite-indep-matching-ng-hierarchy/verify.py && python3 tools/lean_check.py --require-compile submissions/solutions/FORM-21120/artifacts/brean0-bipartite-indep-matching-ng-hierarchy/Solution.lean"
+  },
+  "references": [
+    "https://arxiv.org/abs/1805.03334"
+  ]
+}
